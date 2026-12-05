@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sima · Ya Umm al-Uyoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,500&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --moss:#0d1a14;
+    --pine:#1c2f25;
+    --amber:#e3a857;
+    --fawn:#b5622b;
+    --daisy:#f6f1e4;
+    --mist:#9fb3a3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--moss);
+    color:var(--daisy);
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:1.25rem;
+    line-height:1.6;
+  }
+  img{display:block;max-width:100%}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:0 6vw 12vh;
+    background:
+      linear-gradient(to top,var(--moss) 4%,rgba(13,26,20,.15) 55%,rgba(13,26,20,.45)),
+      url("images/deer-meadow.jpg") center 60%/cover no-repeat;
+    overflow:hidden;
+  }
+  #spots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero h1{
+    position:relative;
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(5.5rem,26vw,17rem);
+    line-height:.85;
+    letter-spacing:-.02em;
+    color:var(--daisy);
+    text-shadow:0 0 60px rgba(227,168,87,.35);
+  }
+  .hero .ar{
+    position:relative;
+    font-family:"Amiri",serif;
+    font-size:clamp(1.8rem,6vw,3rem);
+    color:var(--amber);
+    margin-top:1.2rem;
+    direction:rtl;
+    text-align:left;
+  }
+  .hero .sub{
+    position:relative;
+    margin-top:.8rem;
+    color:var(--mist);
+    font-size:1.1rem;
+    max-width:30ch;
+  }
+
+  /* ---------- frames ---------- */
+  .frames{
+    padding:14vh 6vw 10vh;
+    display:grid;
+    gap:5vw;
+    justify-items:center;
+  }
+  .frames-intro{max-width:34ch;text-align:center}
+  .frames-intro p{font-size:1.9rem;font-style:italic;font-weight:300;line-height:1.3}
+  .strip{
+    width:min(100%,680px);
+    display:grid;
+    gap:6px;
+    padding:14px;
+    background:#050a07;
+    border-radius:4px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(246,241,228,.06);
+  }
+  .strip img{width:100%;height:auto;filter:saturate(1.05)}
+  .strip-note{color:var(--mist);font-size:1rem;font-style:italic;text-align:center}
+
+  /* ---------- fawn looking up ---------- */
+  .fawn{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:6vw;
+    padding:10vh 6vw 14vh;
+    background:radial-gradient(ellipse at 70% 40%,rgba(227,168,87,.12),transparent 60%);
+  }
+  .fawn img{
+    width:100%;
+    height:auto;
+    border-radius:180px 180px 6px 6px;
+    box-shadow:0 0 0 1px rgba(227,168,87,.25),0 40px 90px rgba(0,0,0,.65);
+  }
+  .fawn h2{
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(2.2rem,5vw,4rem);
+    line-height:1.1;
+    margin-bottom:1.2rem;
+  }
+  .fawn p{color:#cdd8cf;max-width:36ch}
+  .dots{display:flex;gap:.55rem;margin-top:2rem}
+  .dots i{
+    display:block;border-radius:50%;
+    background:var(--daisy);opacity:.85;
+  }
+  .dots i:nth-child(1){width:6px;height:6px}
+  .dots i:nth-child(2){width:9px;height:9px}
+  .dots i:nth-child(3){width:13px;height:13px}
+  .dots i:nth-child(4){width:9px;height:9px}
+  .dots i:nth-child(5){width:6px;height:6px}
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center;
+    padding:8vh 6vw 10vh;
+    color:var(--mist);
+    font-style:italic;
+    border-top:1px solid rgba(246,241,228,.08);
+  }
+  footer .ar{font-family:"Amiri",serif;font-style:normal;color:var(--amber);font-size:1.8rem;display:block;margin-bottom:.4rem}
+
+  :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+
+  @media (max-width:760px){
+    body{font-size:1.15rem}
+    .fawn{grid-template-columns:1fr}
+    .fawn img{max-width:420px;margin:0 auto}
+    .hero{padding-bottom:9vh}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="spots" aria-hidden="true"></canvas>
+  <h1>Sima</h1>
+  <p class="ar" lang="ar">يَا أُمَّ الْعُيُون</p>
+  <p class="sub">A doe in the daisies, painted in light and white spots.</p>
+</header>
+
+<main>
+  <section class="frames" aria-labelledby="frames-title">
+    <div class="frames-intro">
+      <p id="frames-title">She wears the forest on her face.</p>
+    </div>
+    <div class="strip">
+      <img src="images/sima-1.jpg" alt="Sima in a black hijab with white dot face paint, hand resting at her chin, night garden behind her" loading="lazy">
+      <img src="images/sima-2.jpg" alt="Sima with eyes closed, white dots tracing her eyes and cheek, wooden door behind her" loading="lazy">
+      <img src="images/sima-3.jpg" alt="Sima looking up and away, white dots across her forehead and cheek, Arabic caption beside her" loading="lazy">
+    </div>
+    <p class="strip-note">Frame by frame, 31 October.</p>
+  </section>
+
+  <section class="fawn" aria-labelledby="fawn-title">
+    <img src="images/deer-painting.jpg" alt="Painted fawn lifting its head toward golden leaves and a beam of light" loading="lazy">
+    <div>
+      <h2 id="fawn-title">Spots are where the light lands.</h2>
+      <p>A fawn keeps its freckles until it is ready for the open field. Sima kept hers, one dot at a time, and looked up anyway.</p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="ar" lang="ar">يَا أُمَّ الْعُيُون</span>
+  Made for Sima.
+</footer>
+
+<script>
+  // Drifting white spots, like fawn markings and the dots on her face
+  (function(){
+    var c=document.getElementById('spots'),x=c.getContext('2d');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W,H,spots=[];
+    function size(){
+      var r=c.getBoundingClientRect();
+      var d=window.devicePixelRatio||1;
+      W=r.width;H=r.height;
+      c.width=W*d;c.height=H*d;
+      x.setTransform(d,0,0,d,0,0);
+    }
+    function make(){
+      return{
+        x:Math.random()*W,
+        y:Math.random()*H,
+        r:2+Math.random()*7,
+        vy:-(.08+Math.random()*.22),
+        vx:(Math.random()-.5)*.12,
+        p:Math.random()*Math.PI*2,
+        s:.004+Math.random()*.008
+      };
+    }
+    function init(){
+      size();
+      var n=Math.round(Math.min(70,W/14));
+      spots=[];
+      for(var i=0;i<n;i++)spots.push(make());
+    }
+    function draw(){
+      x.clearRect(0,0,W,H);
+      spots.forEach(function(s){
+        s.p+=s.s;
+        var a=.15+.5*Math.abs(Math.sin(s.p));
+        x.beginPath();
+        x.ellipse(s.x,s.y,s.r,s.r*.82,0,0,Math.PI*2);
+        x.fillStyle='rgba(246,241,228,'+a+')';
+        x.fill();
+        if(!reduce){
+          s.x+=s.vx;s.y+=s.vy;
+          if(s.y<-10){s.y=H+10;s.x=Math.random()*W}
+        }
+      });
+      if(!reduce)requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize',function(){init();if(reduce)draw()});
+    init();draw();
+  })();
+</script>
+</body>
+</html>
